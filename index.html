@@ -131,34 +131,10 @@
             border-color: #ffcc33;
         }
 
-        @keyframes auraGlowFade {
-            0%, 100% { opacity: 0.35; }
-            50% { opacity: 1; }
-        }
-        .aura-4-pulse::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            box-shadow: 0 0 32px rgba(216, 148, 255, 0.85), inset 0 0 20px rgba(192, 108, 255, 0.38);
-            opacity: 0.35;
-            animation: auraGlowFade 2.6s ease-in-out infinite alternate;
-            will-change: opacity;
-            pointer-events: none;
-            z-index: 2;
-        }
-
+        /* Flackerfreier Glow ohne Puls-Flackern beim Drücken */
+        .aura-4-pulse::before,
         .aura-5-pulse::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            box-shadow: 0 0 44px rgba(255, 224, 102, 0.95), inset 0 0 26px rgba(255, 204, 51, 0.5);
-            opacity: 0.4;
-            animation: auraGlowFade 2.1s ease-in-out infinite alternate;
-            will-change: opacity;
-            pointer-events: none;
-            z-index: 2;
+            display: none;
         }
 
         /* Holografischer Licht-Sweep über Karten */
@@ -1921,7 +1897,7 @@
                 const st = getRarityStyles(card.rarity);
                 const delay = (idx * 0.075).toFixed(3);
                 return `
-                    <button onclick="openDetailFromMulti(${idx})" style="animation-delay: ${delay}s;" class="multi-card-enter holo-card relative text-left rounded-2xl border-2 p-3 bg-gradient-to-b ${st.bg} ${st.glow} hover:scale-105 active:scale-95 transition flex flex-col items-center text-center justify-between min-h-[195px] sm:min-h-[215px]">
+                    <button onclick="openDetailFromMulti(${idx})" style="animation-delay: ${delay}s;" class="multi-card-enter holo-card relative text-left rounded-2xl border-2 p-3 bg-gradient-to-b ${st.bg} ${st.glow} flex flex-col items-center text-center justify-between min-h-[195px] sm:min-h-[215px]">
                         <!-- Vertikale Lichtsäule beim Einflug -->
                         <div class="light-beam ${st.beam}" style="animation-delay: ${delay}s;"></div>
 
