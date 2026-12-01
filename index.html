@@ -193,31 +193,20 @@
             animation: flashBurst 0.95s ease-out forwards;
         }
 
-        /* Charakter-Silhouette -> Vollbild Reveal (Einzelkarte) */
+        /* Flackerfreier Charakter-Einblendung ohne Filter-Sprünge */
         @keyframes silhouetteReveal {
             0% {
                 opacity: 0;
-                transform: scale(1.38);
-                filter: brightness(0) drop-shadow(0 0 28px var(--reveal-color, #4da6ff));
-            }
-            38% {
-                opacity: 1;
-                transform: scale(1.06);
-                filter: brightness(0) drop-shadow(0 0 36px var(--reveal-color, #4da6ff));
-            }
-            68% {
-                opacity: 1;
-                transform: scale(0.98);
-                filter: brightness(1.8) drop-shadow(0 0 24px var(--reveal-color, #4da6ff));
+                transform: translate3d(0, 14px, 0);
             }
             100% {
                 opacity: 1;
-                transform: scale(1);
-                filter: brightness(1) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.85));
+                transform: translate3d(0, 0, 0);
             }
         }
         .animate-silhouette-reveal {
-            animation: silhouetteReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: silhouetteReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            will-change: opacity, transform;
         }
 
         /* 5★ Goldene Silhouette -> Childe Vollbild */
@@ -1851,7 +1840,7 @@
                         <div class="${card.photoUrl && card.rarity !== 5 ? 'w-3/5' : 'w-full'} h-full flex items-center justify-center">
                             ${renderCharacterImg(
                                 card,
-                                "max-h-full max-w-full object-contain scale-110 animate-silhouette-reveal",
+                                "max-h-full max-w-full object-contain animate-silhouette-reveal",
                                 "w-32 h-32 rounded-full text-3xl"
                             )}
                         </div>
