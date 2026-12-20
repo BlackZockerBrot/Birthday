@@ -1011,31 +1011,11 @@
         // ====================================================================
         // STATE & UI
         // ====================================================================
+        
         function loadState() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    const parsed = JSON.parse(saved);
-                    if (typeof parsed.wishes === "number" && Array.isArray(parsed.inventory)) {
-                        state = {
-                            wishes: parsed.wishes,
-                            pity5: parsed.pity5 || 0,
-                            pity4: parsed.pity4 || 0,
-                            inventory: parsed.inventory
-                        };
-                    }
-                }
-            } catch (e) {
-                console.warn("LocalStorage konnte nicht geladen werden:", e);
-            }
         }
 
         function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {
-                console.warn("LocalStorage konnte nicht gespeichert werden:", e);
-            }
         }
 
         function updateUI() {
